@@ -24,6 +24,9 @@ with open(path) as f:
     input_data = f.read()
 """.lstrip()
 
+# Advent of Code asks scripts to say who they are, so its maker can get in touch if one causes trouble.
+USER_AGENT = "github.com/Maheshkumar-novice/Advent-Of-Code-Solutions/blob/main/new_day.py"
+
 
 def get_aoc_cookie():
     """Find the adventofcode.com session cookie in a browser, or in AOC_SESSION_COOKIE."""
@@ -78,7 +81,7 @@ def download_input(day: int, year: int, day_dir: Path) -> bool:
 
     response = requests.get(
         f"https://adventofcode.com/{year}/day/{day}/input",
-        headers={"Cookie": f"session={session_cookie}", "Connection": "close"},
+        headers={"Cookie": f"session={session_cookie}", "User-Agent": USER_AGENT, "Connection": "close"},
         timeout=30,
     )
     if response.status_code != 200:
