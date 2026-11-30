@@ -1,17 +1,17 @@
 """Bits to copy into a day's part-1.py or part-2.py.
 
+Each block has its own imports and constants, so copy one whole block
+(from its ==== line to the next) and it works on its own.
 Nothing imports this file, so each day still stands on its own.
-Copy the bit you need, along with the imports it uses.
 
-    uv run snippets.py   -> checks every bit on a tiny example
+    uv run snippets.py   -> checks every block on a tiny example
 """
 
-import re
-from collections import deque
-from functools import cache
-from heapq import heappop, heappush
+# Imports sit inside each block on purpose, so a block can be copied whole.
+# ruff: noqa: E402
 
-# ---------- Numbers ----------
+# ==================== Numbers ====================
+import re
 
 
 def ints(text):
@@ -19,8 +19,9 @@ def ints(text):
     return [int(n) for n in re.findall(r"-?\d+", text)]
 
 
-# ---------- Grids ----------
+# ==================== Grids, with BFS ====================
 # grid[x][y]: x is the row and y is the column, like your 2024 code.
+from collections import deque
 
 # up, right, down, left: clockwise, so turning right is (d + 1) % 4
 DIRECTIONS = [(-1, 0), (0, 1), (1, 0), (0, -1)]
@@ -53,9 +54,6 @@ def show(grid, marks=(), mark="O"):
     print()
 
 
-# ---------- Fewest steps: BFS ----------
-
-
 def bfs(grid, start, wall="#"):
     """Fewest steps from start to every cell it can reach: {(x, y): steps}.
 
@@ -73,7 +71,8 @@ def bfs(grid, start, wall="#"):
     return steps
 
 
-# ---------- Cheapest path: Dijkstra ----------
+# ==================== Cheapest path: Dijkstra ====================
+from heapq import heappop, heappush
 
 
 def dijkstra(start, moves, is_end):
@@ -99,10 +98,11 @@ def dijkstra(start, moves, is_end):
     return None
 
 
-# ---------- Counting the ways: @cache ----------
+# ==================== Counting the ways: @cache ====================
 # @cache remembers every answer, so each question is worked out only once.
 # Example: the ways to climb n stairs, 1 or 2 at a time.
 # Deep recursion? Add sys.setrecursionlimit(10_000).
+from functools import cache
 
 
 @cache
@@ -112,7 +112,7 @@ def ways(n):
     return ways(n - 1) + ways(n - 2)
 
 
-# ---------- Ranges ----------
+# ==================== Ranges ====================
 
 
 def merge(ranges):
@@ -129,7 +129,7 @@ def merge(ranges):
     return merged
 
 
-# ---------- Doing something a billion times ----------
+# ==================== Doing something a billion times ====================
 
 
 def after(state, step, n):
@@ -151,7 +151,7 @@ def after(state, step, n):
     return state
 
 
-# ---------- Checks: uv run snippets.py ----------
+# ==================== Checks: uv run snippets.py ====================
 
 if __name__ == "__main__":
     assert ints("x=-3, y=12 and 5") == [-3, 12, 5]
