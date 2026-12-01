@@ -20,13 +20,27 @@ Each day folder has `part-1.py`, `part-2.py`, `sample.txt` and `input.txt` (kept
 > This README is updated automatically after each push.
 
 ## Overall Progress
-- Years Participated: 2025, 2024, 2023, 2022, 2021, 2019, 2015
-- Days Completed: 73/162 (45.1% of all possible days)
-- Total Stars: 146/324 (45.1% of all possible stars)
+- Years Participated: 2026, 2025, 2024, 2023, 2022, 2021, 2019, 2015
+- Days Completed: 74/174 (42.5% of all possible days)
+- Total Stars: 148/348 (42.5% of all possible stars)
 - Average Stars per Day: 2.0 (when attempted)
 
 
 ## Year-by-Year Progress
+
+
+### 2026
+
+| Day    | Part 1  | Part 2  |
+|--------|---------|---------|
+| Day  1 | ✅     | ✅     |
+
+### Year 2026 Statistics
+- Progress: 1/12 days (8.3% of challenges attempted)
+- Stars Collected: 2/2 (100.0% of attempted challenges completed)
+- Part 1 Completion: 1/1 (100.0%)
+- Part 2 Completion: 1/1 (100.0%)
+- Remaining Challenges: 11 days
 
 
 ### 2025
